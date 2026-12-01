@@ -1,7 +1,7 @@
 *** Settings ***
 Documentation  "Compound criterion" field of the Collection query widget, with the testing-compound-adapter
 ...            filter of testing.zcml (title contains special_text_to_find).
-...            Version-independent: Plone selectors are in ui_plone*.robot.
+...            Plone selectors are in ui_plone6.robot.
 Resource  compoundcriterion.robot
 Test Setup  Open a manager browser with a collection and documents
 Test Teardown  Close all browsers
