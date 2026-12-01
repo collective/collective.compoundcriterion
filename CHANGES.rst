@@ -2,10 +2,19 @@ Changelog
 =========
 
 
-0.8 (unreleased)
-----------------
+1.0.0 (unreleased)
+------------------
 
-- Nothing changed yet.
+- Plone 6.2 support; dropped Plone 4.3, 5.2 and Python 2.
+  [lasudry, chris-adam]
+- Added plone.meta configuration (tox, pre-commit, GitHub Actions).
+  [chris-adam]
+- Switched to PEP 420 native namespace packages.
+  [chris-adam]
+- Dropped support for Plone versions below 6.2.
+  [chris-adam]
+- Dropped support for Python 3.10.
+  [chris-adam]
 
 
 0.7 (2023-04-12)
