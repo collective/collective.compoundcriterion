@@ -324,3 +324,31 @@ class TestCriterion(IntegrationTestCase):
         self.assertEqual(
             parseFormquery(collection, collection.query), {"labels": {"not": []}}
         )
+
+    def test_negative_personal_labels_adapter_without_labels_criterion(self):
+        """The negative-personal-labels adapter does not break when the query
+        has no "labels" criterion, nothing is negativized."""
+        login(self.portal, TEST_USER_NAME)
+        query = [
+            {
+                "i": "portal_type",
+                "o": "plone.app.querystring.operation.selection.any",
+                "v": ["Document"],
+            },
+            {
+                "i": "CompoundCriterion",
+                "o": "plone.app.querystring.operation.compound.is",
+                "v": ["negative-personal-labels"],
+            },
+        ]
+        self.portal.invokeFactory(
+            "Collection", "collection", title="Collection", query=query, sort_on="getId"
+        )
+        collection = self.portal["collection"]
+        self.assertEqual(
+            parseFormquery(collection, collection.query),
+            {
+                "portal_type": {"query": ["Document"]},
+                "labels": {"not": []},
+            },
+        )

@@ -5,6 +5,8 @@ Changelog
 1.0.0 (unreleased)
 ------------------
 
+- Do not break in `negative-personal-labels` when the query has no `labels` criterion.
+  [laulaz]
 - Migrate from obsolete `ftw.labels` to `collective.labels`
   [laulaz]
 - Plone 6.2 support; dropped Plone 4.3, 5.2 and Python 2.
