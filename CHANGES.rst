@@ -5,6 +5,8 @@ Changelog
 1.0.0 (unreleased)
 ------------------
 
+- Documented that uninstalling keeps the criterion in existing Collections.
+  [laulaz]
 - Removed old code: the obsolete Zope 2 product registration (`five:registerPackage`),
   the empty `post_install` import step and its marker file.
   [laulaz]

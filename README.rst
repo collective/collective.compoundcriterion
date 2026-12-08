@@ -60,6 +60,12 @@ Two specific adapters exist to negativize query:
 - `negative-personal-labels` that does the same but for collective.labels personal labels that needs specific handling as current user id is managed in indexed values.
 
 
+Uninstall
+---------
+
+Uninstalling removes the browser layer and the 'Filter' criterion from the registry, but existing Collections keep their 'Filter' criterion rows in their query: remove them before uninstalling.
+
+
 Translations
 ------------
 
