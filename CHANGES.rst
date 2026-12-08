@@ -5,6 +5,8 @@ Changelog
 1.0.0 (unreleased)
 ------------------
 
+- Migrate from obsolete `ftw.labels` to `collective.labels`
+  [laulaz]
 - Plone 6.2 support; dropped Plone 4.3, 5.2 and Python 2.
   [lasudry, chris-adam]
 - Added plone.meta configuration (tox, pre-commit, GitHub Actions).

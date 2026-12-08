@@ -5,7 +5,7 @@
     >
 
   <include file="configure.zcml" />
-  <include package="ftw.labels" />
+  <include package="collective.labels" />
 
   <adapter
       factory="collective.compoundcriterion.tests.adapter.TestingCompoundCriterionFilterAdapter"

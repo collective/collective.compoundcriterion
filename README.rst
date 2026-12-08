@@ -57,7 +57,7 @@ Negative index adapters
 Two specific adapters exist to negativize query:
 
 - `negative-previous-index` that will negativize the values of the previous index defined in the query;
-- `negative-personal-labels` that does the same but for ftw.labels personal labels that needs specific handling as current user id is managed in indexed values.
+- `negative-personal-labels` that does the same but for collective.labels personal labels that needs specific handling as current user id is managed in indexed values.
 
 
 Translations

@@ -2,6 +2,6 @@
 <metadata>
   <dependencies>
     <dependency>profile-collective.compoundcriterion:default</dependency>
-    <dependency>profile-ftw.labels:default</dependency>
+    <dependency>profile-collective.labels:default</dependency>
   </dependencies>
 </metadata>

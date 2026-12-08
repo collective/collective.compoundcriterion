@@ -28,7 +28,7 @@
       provides="collective.compoundcriterion.interfaces.ICompoundCriterionFilter"
       for="*"
       name="negative-personal-labels"
-      zcml:condition="installed ftw.labels"
+      zcml:condition="installed collective.labels"
       />
 
   <utility
