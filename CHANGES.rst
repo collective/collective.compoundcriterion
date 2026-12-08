@@ -5,6 +5,8 @@ Changelog
 1.0.0 (unreleased)
 ------------------
 
+- Declare `plone.app.querystring`, `plone.browserlayer` and `plone.registry` as runtime dependencies.
+  [laulaz]
 - Do not break in `negative-personal-labels` when the query has no `labels` criterion.
   [laulaz]
 - Migrate from obsolete `ftw.labels` to `collective.labels`
