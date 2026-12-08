@@ -5,6 +5,9 @@ Changelog
 1.0.0 (unreleased)
 ------------------
 
+- Removed old code: the obsolete Zope 2 product registration (`five:registerPackage`),
+  the empty `post_install` import step and its marker file.
+  [laulaz]
 - Declare `plone.app.querystring`, `plone.browserlayer` and `plone.registry` as runtime dependencies.
   [laulaz]
 - Do not break in `negative-personal-labels` when the query has no `labels` criterion.

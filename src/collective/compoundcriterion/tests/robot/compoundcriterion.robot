@@ -1,6 +1,6 @@
 *** Settings ***
-Documentation  collective.compoundcriterion keywords, built on the ui_plone6.robot keywords.
-Resource  ui_plone6.robot
+Documentation  collective.compoundcriterion keywords, built on the ui.robot keywords.
+Resource  ui.robot
 
 
 *** Keywords ***

@@ -19,14 +19,11 @@ import unittest
 class CollectiveCompoundcriterionLayer(PloneSandboxLayer):
 
     defaultBases = (PLONE_FIXTURE,)
-    products = ("collective.compoundcriterion",)
 
     def setUpZope(self, app, configurationContext):
         """Set up Zope."""
         # Load ZCML
         self.loadZCML(package=collective.compoundcriterion, name="testing.zcml")
-        for p in self.products:
-            zope.installProduct(app, p)
 
     def setUpPloneSite(self, portal):
         """Set up Plone."""
@@ -43,11 +40,6 @@ class CollectiveCompoundcriterionLayer(PloneSandboxLayer):
         import transaction
 
         transaction.commit()
-
-    def tearDownZope(self, app):
-        """Tear down Zope."""
-        for p in reversed(self.products):
-            zope.uninstallProduct(app, p)
 
 
 FIXTURE = CollectiveCompoundcriterionLayer(name="FIXTURE")

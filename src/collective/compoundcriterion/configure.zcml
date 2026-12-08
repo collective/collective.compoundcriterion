@@ -1,17 +1,11 @@
 <configure
     xmlns="http://namespaces.zope.org/zope"
-    xmlns:five="http://namespaces.zope.org/five"
     xmlns:i18n="http://namespaces.zope.org/i18n"
     xmlns:zcml="http://namespaces.zope.org/zcml"
     i18n_domain="collective.compoundcriterion"
     >
 
   <i18n:registerTranslations directory="locales" />
-
-  <five:registerPackage
-      package="."
-      initialize=".initialize"
-      />
 
   <include package="plone.api" />
   <include file="profiles.zcml" />

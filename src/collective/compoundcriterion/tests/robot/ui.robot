@@ -60,7 +60,7 @@ Modal element
     [Documentation]  Locator of the element with this id inside the modal
     ...              (an argument starting with # would be a robot comment)
     [Arguments]  ${id}
-    [Return]  ${MODAL} [id="${id}"]
+    RETURN  ${MODAL} [id="${id}"]
 
 Save the modal
     Click button  css=.modal-footer #form-buttons-save
