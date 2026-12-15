@@ -30,6 +30,10 @@ Changelog
   criterion on the same index again: since plone.app.querystring 3.1 (Plone 6.2),
   their exclusion was combined with it, so they found nothing or the wrong items.
   [chris-adam]
+- `negative-previous-index` and `negative-personal-labels` add no filter when
+  there is nothing to exclude (no previous or `labels` criterion, or no selected
+  value): their empty exclusion found nothing.
+  [chris-adam]
 
 
 0.7 (2023-04-12)

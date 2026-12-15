@@ -268,13 +268,10 @@ class TestCriterion(IntegrationTestCase):
             parseFormquery(collection, collection.query),
             {"portal_type": {"query": [], "not": ["Document"]}},
         )
-        # does not break with query without 'v'
+        # without 'v', nothing to exclude: no filter
         query[0].pop("v")
         collection.setQuery(query)
-        self.assertEqual(
-            parseFormquery(collection, collection.query),
-            {"portal_type": {"query": [], "not": []}},
-        )
+        self.assertEqual(parseFormquery(collection, collection.query), {})
         # when several filters and one is empty
         query = [
             {
@@ -353,13 +350,10 @@ class TestCriterion(IntegrationTestCase):
                 }
             },
         )
-        # does not break with query without 'v'
+        # without 'v', nothing to exclude: no filter
         query[0].pop("v")
         collection.setQuery(query)
-        self.assertEqual(
-            parseFormquery(collection, collection.query),
-            {"labels": {"query": [], "not": []}},
-        )
+        self.assertEqual(parseFormquery(collection, collection.query), {})
         # a real "labels" criterion is replaced by the exclusion, not combined
         # with it: finds the documents the current user did not label "read"
         alsoProvides(self.portal, ILabelRoot)
@@ -402,7 +396,7 @@ class TestCriterion(IntegrationTestCase):
 
     def test_negative_personal_labels_adapter_without_labels_criterion(self):
         """The negative-personal-labels adapter does not break when the query
-        has no "labels" criterion, nothing is negativized."""
+        has no "labels" criterion and adds no filter: nothing to exclude."""
         login(self.portal, TEST_USER_NAME)
         query = [
             {
@@ -420,10 +414,11 @@ class TestCriterion(IntegrationTestCase):
             "Collection", "collection", title="Collection", query=query, sort_on="getId"
         )
         collection = self.portal["collection"]
+        self.portal.invokeFactory("Document", "document")
         self.assertEqual(
             parseFormquery(collection, collection.query),
-            {
-                "portal_type": {"query": ["Document"]},
-                "labels": {"query": [], "not": []},
-            },
+            {"portal_type": {"query": ["Document"]}},
+        )
+        self.assertEqual(
+            [item.getId() for item in collection.results(batch=False)], ["document"]
         )

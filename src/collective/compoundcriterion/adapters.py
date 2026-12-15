@@ -36,8 +36,9 @@ class NegativePreviousIndexValuesAdapter:
             previous = value
 
         query = {}
-        if previous:
-            query[previous["i"]] = _exclude(previous.get("v", []))
+        # nothing to exclude (no previous criterion or no selected value): no filter
+        if previous and previous.get("v"):
+            query[previous["i"]] = _exclude(previous["v"])
         return query
 
 
@@ -59,6 +60,7 @@ class NegativePersonalLabelsAdapter:
             # if no selected values, the 'v' key is not there...
             labels = labels[0].get("v", [])
             personal_labels = [f"{member_id}:{label}" for label in labels]
-        return {
-            "labels": _exclude(personal_labels),
-        }
+        if not personal_labels:
+            # nothing to exclude (no labels criterion or no selected label): no filter
+            return {}
+        return {"labels": _exclude(personal_labels)}
