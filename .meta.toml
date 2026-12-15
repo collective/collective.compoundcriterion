@@ -32,7 +32,6 @@ test_matrix = {"6.2" = ["3.14", "3.13", "3.12", "3.11"]}
 test_deps_additional = """
     collective.fingerpointing @ file://{toxinidir}/sources/collective.fingerpointing
     collective.labels @ file://{toxinidir}/sources/collective.labels
-    imio.helpers @ file://{toxinidir}/sources/imio.helpers
 """
 
 [pyproject]
