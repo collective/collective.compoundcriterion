@@ -1,5 +1,5 @@
 #!/usr/bin/make
-# pyenv is a requirement, with 3.10, 3.13 python versions, and virtualenv installed in each version
+# pyenv is a requirement, with the 3.13 python version and virtualenv installed in it
 # plone parameter must be passed to create environment 'make setup plone=6.2' or after a make cleanall
 # The original Makefile can be found on https://github.com/IMIO/scripts-buildout
 
