@@ -5,6 +5,11 @@ Changelog
 1.0.0 (unreleased)
 ------------------
 
+- `negative-previous-index` and `negative-personal-labels` replace the earlier
+  criterion on the same index again: since plone.app.querystring 3.1 (Plone
+  6.2), their exclusion was combined with it, so they found nothing or the wrong
+  items.
+  [chris-adam]
 - Do not break in `negative-personal-labels` when the query has no `labels`
   criterion.
   [laulaz]

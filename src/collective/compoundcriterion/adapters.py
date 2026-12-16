@@ -1,6 +1,16 @@
 from imio.helpers.cache import get_current_user_id
 
 
+def _exclude(values):
+    """Exclude values on an index, replacing the earlier criterion on that index.
+
+    plone.app.querystring >= 3.1 combines a criterion made of "not" alone with
+    the earlier criterion on the same index. The empty "query" makes it replace
+    it instead; the catalog still reads it as "everything except values".
+    """
+    return {"query": [], "not": values}
+
+
 class NegativePreviousIndexValuesAdapter:
 
     # make it easy to determinate adapter name in case it is registered
@@ -27,7 +37,7 @@ class NegativePreviousIndexValuesAdapter:
 
         query = {}
         if previous:
-            query[previous["i"]] = {"not": previous.get("v", [])}
+            query[previous["i"]] = _exclude(previous.get("v", []))
         return query
 
 
@@ -50,5 +60,5 @@ class NegativePersonalLabelsAdapter:
             labels = labels[0].get("v", [])
             personal_labels = [f"{member_id}:{label}" for label in labels]
         return {
-            "labels": {"not": personal_labels},
+            "labels": _exclude(personal_labels),
         }
