@@ -5,6 +5,10 @@ Changelog
 1.0.0 (unreleased)
 ------------------
 
+- Added an uninstall profile removing the browser layer and the 'Filter'
+  criterion registry records, and removed the empty `post_install` step. The
+  default profile version goes from 2 to 1000.
+  [boulch, chris-adam, laulaz]
 - Moved the buildout, tox and GitHub Actions to plone.meta and Plone 6.2 on
   Python 3.11 to 3.14, switched to PEP 420 native namespace packages, and
   pointed the README badge to the plone.meta workflow; dropped Plone 4.3 and
