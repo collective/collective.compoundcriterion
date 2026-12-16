@@ -5,6 +5,9 @@ Changelog
 1.0.0 (unreleased)
 ------------------
 
+- Ported the code to Plone 6.2 and Python 3: `@implementer`, Plone 6 imports, no
+  more `archetypes.querywidget` nor Zope 2 product registration.
+  [boulch, chris-adam, laulaz]
 - Added an uninstall profile removing the browser layer and the 'Filter'
   criterion registry records, and removed the empty `post_install` step. The
   default profile version goes from 2 to 1000.
