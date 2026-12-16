@@ -45,7 +45,10 @@ setup(
     install_requires=[
         "imio.helpers",
         "plone.api",
+        "plone.app.querystring",
         "plone.base",
+        "plone.browserlayer",
+        "plone.registry",
         "plone.z3cform",
         "Products.CMFPlone",
         "Products.GenericSetup",
@@ -59,12 +62,9 @@ setup(
     extras_require={
         "test": [
             "collective.labels",
-            "plone.app.querystring",
             "plone.app.robotframework",
             "plone.app.testing",
             "plone.app.textfield",
-            "plone.browserlayer",
-            "plone.registry",
             "plone.testing",
             "robotsuite",
             "transaction",

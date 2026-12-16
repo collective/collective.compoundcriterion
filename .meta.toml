@@ -35,4 +35,4 @@ test_deps_additional = """
 """
 
 [pyproject]
-dependencies_ignores = "['collective.labels']"
+dependencies_ignores = "['collective.labels', 'plone.app.querystring', 'plone.browserlayer', 'plone.registry']"

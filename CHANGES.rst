@@ -5,6 +5,9 @@ Changelog
 1.0.0 (unreleased)
 ------------------
 
+- Declared `plone.app.querystring`, `plone.browserlayer` and `plone.registry` as
+  runtime dependencies.
+  [laulaz]
 - Migrated from obsolete `ftw.labels` to `collective.labels`.
   [laulaz]
 - Ported the code to Plone 6.2 and Python 3: `@implementer`, Plone 6 imports, no
