@@ -5,6 +5,9 @@ Changelog
 1.0.0 (unreleased)
 ------------------
 
+- Do not break in `negative-personal-labels` when the query has no `labels`
+  criterion.
+  [laulaz]
 - Declared `plone.app.querystring`, `plone.browserlayer` and `plone.registry` as
   runtime dependencies.
   [laulaz]

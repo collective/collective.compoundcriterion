@@ -43,6 +43,7 @@ class NegativePersonalLabelsAdapter:
         query and turn personal labels to negative personal values."""
         # get personal labels to make current user aware and to negativate
         labels = [value for value in self.context.query if value["i"] == "labels"]
+        personal_labels = []
         if labels:
             member_id = get_current_user_id(self.request)
             # if no selected values, the 'v' key is not there...
