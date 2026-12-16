@@ -1,8 +1,7 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <metadata>
-  <version>1</version>
   <dependencies>
     <dependency>profile-collective.compoundcriterion:default</dependency>
-    <dependency>profile-ftw.labels:default</dependency>
+    <dependency>profile-collective.labels:default</dependency>
   </dependencies>
 </metadata>

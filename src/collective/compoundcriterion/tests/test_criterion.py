@@ -1,9 +1,15 @@
 from collective.compoundcriterion.testing import IntegrationTestCase
+from collective.labels.interfaces import ILabeling
+from collective.labels.interfaces import ILabelJar
+from collective.labels.interfaces import ILabelRoot
+from collective.labels.interfaces import ILabelSupport
 from copy import deepcopy
 from plone.app.querystring.queryparser import parseFormquery
 from plone.app.testing import login
 from plone.app.testing import TEST_USER_NAME
+from plone.app.textfield.value import RichTextValue
 from zope.component import queryUtility
+from zope.interface import alsoProvides
 from zope.schema.interfaces import IVocabularyFactory
 
 TEXT_TO_FIND = "special_text_to_find"
@@ -22,26 +28,29 @@ class TestCriterion(IntegrationTestCase):
     def _setupSomeDocuments(self):
         """ """
         portal = self.layer["portal"]
+        RICH_DOCUMENT_COMMON_TEXT = RichTextValue(
+            DOCUMENT_COMMON_TEXT, "text/html", "text/html"
+        )
         data = (
             {
                 "id": "document1",
                 "title": "My_document_common_title",
-                "text": DOCUMENT_COMMON_TEXT,
+                "text": RICH_DOCUMENT_COMMON_TEXT,
             },
             {
                 "id": "document2",
                 "title": "My_document_common_title",
-                "text": DOCUMENT_COMMON_TEXT,
+                "text": RICH_DOCUMENT_COMMON_TEXT,
             },
             {
                 "id": "document3",
                 "title": "My_document_common_title" + " " + TEXT_TO_FIND,
-                "text": DOCUMENT_COMMON_TEXT,
+                "text": RICH_DOCUMENT_COMMON_TEXT,
             },
             {
                 "id": "document4",
                 "title": "My document 4 title",
-                "text": DOCUMENT_COMMON_TEXT,
+                "text": RICH_DOCUMENT_COMMON_TEXT,
             },
             {
                 "id": "document5",
@@ -62,7 +71,7 @@ class TestCriterion(IntegrationTestCase):
             res.append(document)
         return res
 
-    def test_criterion(self):
+    def test_criterion1(self):
         """
         Check that the compound criterion is taken into account :
         - add some documents with various title, including document with a
@@ -107,6 +116,8 @@ class TestCriterion(IntegrationTestCase):
         # the additional criterion here will restrict to documents
         # having DOCUMENT_COMMON_TEXT in SearchableText, so doc1, doc2, doc3 and doc4
         # the result will be the intersection of both, so only document3 will be found
+
+        # COMPOUND_QUERY
         query = COMPOUND_QUERY + [
             {
                 "i": "SearchableText",
@@ -255,14 +266,12 @@ class TestCriterion(IntegrationTestCase):
         # the portal_type was negativized
         self.assertEqual(
             parseFormquery(collection, collection.query),
-            {"portal_type": {"not": ["Document"]}},
+            {"portal_type": {"query": [], "not": ["Document"]}},
         )
-        # does not break with query without 'v'
+        # without 'v', nothing to exclude: no filter
         query[0].pop("v")
         collection.setQuery(query)
-        self.assertEqual(
-            parseFormquery(collection, collection.query), {"portal_type": {"not": []}}
-        )
+        self.assertEqual(parseFormquery(collection, collection.query), {})
         # when several filters and one is empty
         query = [
             {
@@ -283,7 +292,31 @@ class TestCriterion(IntegrationTestCase):
         collection.setQuery(query)
         self.assertEqual(
             parseFormquery(collection, collection.query),
-            {"portal_type": {"not": ["Document"]}},
+            {"portal_type": {"query": [], "not": ["Document"]}},
+        )
+        # a real previous criterion is replaced by its exclusion, not combined
+        # with it (plone.app.querystring >= 3.1 combines a "not" alone with it)
+        query = [
+            {
+                "i": "portal_type",
+                "o": "plone.app.querystring.operation.selection.any",
+                "v": ["Document"],
+            },
+            {
+                "i": "CompoundCriterion",
+                "o": "plone.app.querystring.operation.compound.is",
+                "v": ["negative-previous-index"],
+            },
+        ]
+        collection.setQuery(query)
+        self.portal.invokeFactory("Document", "document")
+        self.assertEqual(
+            parseFormquery(collection, collection.query),
+            {"portal_type": {"query": [], "not": ["Document"]}},
+        )
+        self.assertEqual(
+            sorted(item.portal_type for item in collection.results(batch=False)),
+            ["Collection", "Folder", "Plone Site"],
         )
 
     def test_negative_personal_labels_adapter(self):
@@ -310,11 +343,82 @@ class TestCriterion(IntegrationTestCase):
         # the portal_type was negativized
         self.assertEqual(
             parseFormquery(collection, collection.query),
-            {"labels": {"not": ["test_user_1_:follow", "test_user_1_:read"]}},
+            {
+                "labels": {
+                    "query": [],
+                    "not": ["test_user_1_:follow", "test_user_1_:read"],
+                }
+            },
         )
-        # does not break with query without 'v'
+        # without 'v', nothing to exclude: no filter
         query[0].pop("v")
         collection.setQuery(query)
+        self.assertEqual(parseFormquery(collection, collection.query), {})
+        # a real "labels" criterion is replaced by the exclusion, not combined
+        # with it: finds the documents the current user did not label "read"
+        alsoProvides(self.portal, ILabelRoot)
+        read = ILabelJar(self.portal).add("Read", "green", True)
+        for document_id in ("read-document", "unread-document"):
+            self.portal.invokeFactory("Document", document_id)
+            alsoProvides(self.portal[document_id], ILabelSupport)
+        ILabeling(self.portal["read-document"]).pers_update([read], True)
+        for document_id in ("read-document", "unread-document"):
+            self.portal[document_id].reindexObject()
+        query = [
+            {
+                "i": "portal_type",
+                "o": "plone.app.querystring.operation.selection.any",
+                "v": ["Document"],
+            },
+            {
+                "i": "labels",
+                "o": "plone.app.querystring.operation.selection.is",
+                "v": [read],
+            },
+            {
+                "i": "CompoundCriterion",
+                "o": "plone.app.querystring.operation.compound.is",
+                "v": ["negative-personal-labels"],
+            },
+        ]
+        collection.setQuery(query)
         self.assertEqual(
-            parseFormquery(collection, collection.query), {"labels": {"not": []}}
+            parseFormquery(collection, collection.query),
+            {
+                "portal_type": {"query": ["Document"]},
+                "labels": {"query": [], "not": ["test_user_1_:read"]},
+            },
+        )
+        self.assertEqual(
+            [item.getId() for item in collection.results(batch=False)],
+            ["unread-document"],
+        )
+
+    def test_negative_personal_labels_adapter_without_labels_criterion(self):
+        """The negative-personal-labels adapter does not break when the query
+        has no "labels" criterion and adds no filter: nothing to exclude."""
+        login(self.portal, TEST_USER_NAME)
+        query = [
+            {
+                "i": "portal_type",
+                "o": "plone.app.querystring.operation.selection.any",
+                "v": ["Document"],
+            },
+            {
+                "i": "CompoundCriterion",
+                "o": "plone.app.querystring.operation.compound.is",
+                "v": ["negative-personal-labels"],
+            },
+        ]
+        self.portal.invokeFactory(
+            "Collection", "collection", title="Collection", query=query, sort_on="getId"
+        )
+        collection = self.portal["collection"]
+        self.portal.invokeFactory("Document", "document")
+        self.assertEqual(
+            parseFormquery(collection, collection.query),
+            {"portal_type": {"query": ["Document"]}},
+        )
+        self.assertEqual(
+            [item.getId() for item in collection.results(batch=False)], ["document"]
         )
