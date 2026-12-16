@@ -5,6 +5,8 @@ Changelog
 1.0.0 (unreleased)
 ------------------
 
+- Migrated from obsolete `ftw.labels` to `collective.labels`.
+  [laulaz]
 - Ported the code to Plone 6.2 and Python 3: `@implementer`, Plone 6 imports, no
   more `archetypes.querywidget` nor Zope 2 product registration.
   [boulch, chris-adam, laulaz]

@@ -58,7 +58,7 @@ setup(
     ],
     extras_require={
         "test": [
-            "ftw.labels",
+            "collective.labels",
             "plone.app.querystring",
             "plone.app.robotframework",
             "plone.app.testing",

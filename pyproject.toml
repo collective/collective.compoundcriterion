@@ -86,7 +86,7 @@ Zope = [
 ]
 python-dateutil = ['dateutil']
 pytest-plone = ['pytest', 'zope.pytestlayer', 'plone.testing', 'plone.app.testing']
-ignore-packages = ['ftw.labels']
+ignore-packages = ['collective.labels']
 
 ##
 # Add extra configuration options in .meta.toml:
