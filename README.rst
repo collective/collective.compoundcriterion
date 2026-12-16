@@ -69,6 +69,13 @@ Uninstall
 Uninstalling removes the browser layer and the 'Filter' criterion from the registry, but existing Collections keep their 'Filter' criterion rows in their query: remove them before uninstalling.
 
 
+Versions
+--------
+
+- Version 1.x is for Plone 6+ only
+- Version 0.x is for Plone 4
+
+
 Translations
 ------------
 
