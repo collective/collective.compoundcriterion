@@ -5,6 +5,32 @@ Changelog
 1.0.0 (unreleased)
 ------------------
 
+- Documented that uninstalling keeps the criterion in existing Collections.
+  [laulaz]
+- `negative-previous-index` and `negative-personal-labels` add no filter when
+  there is nothing to exclude (no previous or `labels` criterion, or no selected
+  value): their empty exclusion found nothing.
+  [chris-adam]
+- `negative-previous-index` and `negative-personal-labels` replace the earlier
+  criterion on the same index again: since plone.app.querystring 3.1 (Plone
+  6.2), their exclusion was combined with it, so they found nothing or the wrong
+  items.
+  [chris-adam]
+- Do not break in `negative-personal-labels` when the query has no `labels`
+  criterion.
+  [laulaz]
+- Declared `plone.app.querystring`, `plone.browserlayer` and `plone.registry` as
+  runtime dependencies.
+  [laulaz]
+- Migrated from obsolete `ftw.labels` to `collective.labels`.
+  [laulaz]
+- Ported the code to Plone 6.2 and Python 3: `@implementer`, Plone 6 imports, no
+  more `archetypes.querywidget` nor Zope 2 product registration.
+  [boulch, chris-adam, laulaz]
+- Added an uninstall profile removing the browser layer and the 'Filter'
+  criterion registry records, and removed the empty `post_install` step. The
+  default profile version goes from 2 to 1000.
+  [boulch, chris-adam, laulaz]
 - Moved the buildout, tox and GitHub Actions to plone.meta and Plone 6.2 on
   Python 3.11 to 3.14, switched to PEP 420 native namespace packages, and
   pointed the README badge to the plone.meta workflow; dropped Plone 4.3 and

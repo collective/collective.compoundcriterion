@@ -1,5 +1,3 @@
-# encoding: utf-8
-
 from collective.compoundcriterion.interfaces import ICompoundCriterionFilter
 from plone.z3cform.layout import FormWrapper
 from Products.CMFPlone.Portal import PloneSite
@@ -24,12 +22,13 @@ def _filter_is(context, row):
     context = _get_real_context(context)
     values = row.values
     # compatibility when using SingleSelectionWidget
-    if not hasattr(values, "__iter__"):
+    # add python3 compatibility because str is __iter__ with python3
+    if isinstance(values, str) or not hasattr(values, "__iter__"):
         values = [values]
 
     query = {}
     for value in values:
-        named_adapter = queryAdapter(context, ICompoundCriterionFilter, name=value)
+        named_adapter = queryAdapter(context, ICompoundCriterionFilter, name=str(value))
         if named_adapter:
             # check that query is plone.app.querystring compliant
             # the value needs to be defined with a 'query' dict like :
@@ -40,7 +39,7 @@ def _filter_is(context, row):
             #  {'query': DateTime('2015/05/05'),
             #   'range': 'min'},
             # }
-            for term in named_adapter.query.values():
+            for term in list(named_adapter.query.values()):
                 if (
                     not isinstance(term, dict)
                     or (
@@ -51,7 +50,7 @@ def _filter_is(context, row):
                     or ("query" not in term and "not" not in term)
                 ):
                     raise ValueError(
-                        "The query format returned by '{0}' named adapter "
+                        "The query format returned by '{}' named adapter "
                         "is not plone.app.querystring compliant ! "
                         "'query' level must be present in dictionary, excepted for 'not' criteria !".format(
                             row.values

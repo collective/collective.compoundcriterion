@@ -57,7 +57,16 @@ Negative index adapters
 Two specific adapters exist to negativize query:
 
 - `negative-previous-index` that will negativize the values of the previous index defined in the query;
-- `negative-personal-labels` that does the same but for ftw.labels personal labels that needs specific handling as current user id is managed in indexed values.
+- `negative-personal-labels` that does the same but for collective.labels personal labels that needs specific handling as current user id is managed in indexed values.
+
+The exclusion replaces the previous criterion on that index: "Type is Page" followed by `negative-previous-index` finds everything but Pages.
+When there is nothing to exclude (no previous criterion, or no selected value), they add no filter.
+
+
+Uninstall
+---------
+
+Uninstalling removes the browser layer and the 'Filter' criterion from the registry, but existing Collections keep their 'Filter' criterion rows in their query: remove them before uninstalling.
 
 
 Translations
