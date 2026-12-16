@@ -5,6 +5,9 @@ Changelog
 1.0.0 (unreleased)
 ------------------
 
+- Added unit and robot tests for Plone 6.2 (criterion, query parser, setup and
+  uninstall, negative adapters).
+  [boulch, chris-adam, laulaz]
 - Documented that uninstalling keeps the criterion in existing Collections.
   [laulaz]
 - `negative-previous-index` and `negative-personal-labels` add no filter when

@@ -1,7 +1,6 @@
-# -*- coding: utf-8 -*-
 """Base module for unittesting."""
 
-from plone.app.robotframework.testing import AUTOLOGIN_LIBRARY_FIXTURE
+from plone.app.robotframework.testing import REMOTE_LIBRARY_BUNDLE_FIXTURE
 from plone.app.testing import applyProfile
 from plone.app.testing import FunctionalTesting
 from plone.app.testing import IntegrationTesting
@@ -11,7 +10,7 @@ from plone.app.testing import PloneSandboxLayer
 from plone.app.testing import setRoles
 from plone.app.testing import TEST_USER_ID
 from plone.app.testing import TEST_USER_NAME
-from plone.testing import z2
+from plone.testing import zope
 
 import collective.compoundcriterion
 import unittest
@@ -20,14 +19,11 @@ import unittest
 class CollectiveCompoundcriterionLayer(PloneSandboxLayer):
 
     defaultBases = (PLONE_FIXTURE,)
-    products = ("collective.compoundcriterion",)
 
     def setUpZope(self, app, configurationContext):
         """Set up Zope."""
         # Load ZCML
         self.loadZCML(package=collective.compoundcriterion, name="testing.zcml")
-        for p in self.products:
-            z2.installProduct(app, p)
 
     def setUpPloneSite(self, portal):
         """Set up Plone."""
@@ -45,11 +41,6 @@ class CollectiveCompoundcriterionLayer(PloneSandboxLayer):
 
         transaction.commit()
 
-    def tearDownZope(self, app):
-        """Tear down Zope."""
-        for p in reversed(self.products):
-            z2.uninstallProduct(app, p)
-
 
 FIXTURE = CollectiveCompoundcriterionLayer(name="FIXTURE")
 
@@ -61,7 +52,8 @@ FUNCTIONAL = FunctionalTesting(bases=(FIXTURE,), name="FUNCTIONAL")
 
 
 ACCEPTANCE = FunctionalTesting(
-    bases=(FIXTURE, AUTOLOGIN_LIBRARY_FIXTURE, z2.ZSERVER_FIXTURE), name="ACCEPTANCE"
+    bases=(FIXTURE, REMOTE_LIBRARY_BUNDLE_FIXTURE, zope.WSGI_SERVER_FIXTURE),
+    name="ACCEPTANCE",
 )
 
 
@@ -71,7 +63,7 @@ class IntegrationTestCase(unittest.TestCase):
     layer = INTEGRATION
 
     def setUp(self):
-        super(IntegrationTestCase, self).setUp()
+        super().setUp()
         self.portal = self.layer["portal"]
 
 
