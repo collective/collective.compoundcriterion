@@ -3,8 +3,7 @@
 
 from zope.i18nmessageid import MessageFactory
 
-
-_ = MessageFactory('collective.compoundcriterion')
+_ = MessageFactory("collective.compoundcriterion")
 
 
 def initialize(context):
