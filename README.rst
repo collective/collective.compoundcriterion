@@ -2,11 +2,8 @@
 collective.compoundcriterion
 ============================
 
-.. image:: https://github.com/collective/collective.compoundcriterion/actions/workflows/main.yml/badge.svg
-   :target: https://github.com/collective/collective.compoundcriterion/actions/workflows/main.yml
-
-.. image:: https://coveralls.io/repos/collective/collective.compoundcriterion/badge.svg?branch=master&service=github
-  :target: https://coveralls.io/github/collective/collective.compoundcriterion?branch=master
+.. image:: https://github.com/collective/collective.compoundcriterion/actions/workflows/meta.yml/badge.svg?branch=master
+    :target: https://github.com/collective/collective.compoundcriterion/actions/workflows/meta.yml
 
 
 This package add a new kind of criterion available for plone.app.collection.
@@ -31,7 +28,7 @@ To register this complex query builder named adapter, you will have to add this 
 .. code:: xml
 
    <adapter for="*"
-            factory="collective.compoundcriterion.tests.adapter.CompoundCrietrionFilterAdapter"
+            factory="collective.compoundcriterion.tests.adapter.TestingCompoundCriterionFilterAdapter"
             provides="collective.compoundcriterion.interfaces.ICompoundCriterionFilter"
             name="testing-compound-adapter" />
 
@@ -47,7 +44,7 @@ A second adapter can be used to test :
 .. code:: xml
 
     <adapter for="*"
-             factory="collective.compoundcriterion.tests.adapter.SampleCompoundCrietrionFilterAdapter"
+             factory="collective.compoundcriterion.tests.adapter.SampleCompoundCriterionFilterAdapter"
              provides="collective.compoundcriterion.interfaces.ICompoundCriterionFilter"
              name="sample-compound-adapter" />
 

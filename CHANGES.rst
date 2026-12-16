@@ -2,11 +2,14 @@ Changelog
 =========
 
 
-0.8 (unreleased)
-----------------
+1.0.0 (unreleased)
+------------------
 
-- Nothing changed yet.
-
+- Moved the buildout, tox and GitHub Actions to plone.meta and Plone 6.2 on
+  Python 3.11 to 3.14, switched to PEP 420 native namespace packages, and
+  pointed the README badge to the plone.meta workflow; dropped Plone 4.3 and
+  Python 2.7 support.
+  [boulch, chris-adam, laulaz]
 
 0.7 (2023-04-12)
 ----------------
