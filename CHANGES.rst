@@ -5,6 +5,8 @@ Changelog
 1.0.0 (unreleased)
 ------------------
 
+- Documented that uninstalling keeps the criterion in existing Collections.
+  [laulaz]
 - `negative-previous-index` and `negative-personal-labels` add no filter when
   there is nothing to exclude (no previous or `labels` criterion, or no selected
   value): their empty exclusion found nothing.

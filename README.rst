@@ -63,6 +63,12 @@ The exclusion replaces the previous criterion on that index: "Type is Page" foll
 When there is nothing to exclude (no previous criterion, or no selected value), they add no filter.
 
 
+Uninstall
+---------
+
+Uninstalling removes the browser layer and the 'Filter' criterion from the registry, but existing Collections keep their 'Filter' criterion rows in their query: remove them before uninstalling.
+
+
 Translations
 ------------
 
